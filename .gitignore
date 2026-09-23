@@ -1,0 +1,10 @@
+.venv-model/
+__pycache__/
+.pytest_cache/
+rebuild/data/
+rebuild/artifacts/
+rebuild/.cache/
+*.partial
+/changes.md
+/teach.md
+/rebuild/download-manifest.partial.json

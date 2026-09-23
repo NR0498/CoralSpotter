@@ -1,6 +1,0 @@
-names:
-- coral
-nc: 1
-path: /home/runner/workspace/data
-train: images/train
-val: images/val

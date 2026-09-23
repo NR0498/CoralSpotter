@@ -1,0 +1,4 @@
+-r requirements-data.txt
+# Install torch/torchvision from https://download.pytorch.org/whl/cu126 on this Windows GPU.
+torch==2.8.0
+torchvision==0.23.0

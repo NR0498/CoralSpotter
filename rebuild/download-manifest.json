@@ -1,0 +1,92 @@
+{
+  "repo": "EPFL-ECEO/coralscapes",
+  "revision": "acd72c757c59db055b800dc054a2291487e4566f",
+  "license": "Apache-2.0",
+  "official_counts": {
+    "train": 1517,
+    "validation": 166,
+    "test": 392
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 13113,
+      "sha256": "61aa41a211318003359bbc2bf0ee854aade84657da33990d2325a82d69bf6727"
+    },
+    {
+      "path": "data/test-00000-of-00003.parquet",
+      "size": 420689631,
+      "sha256": "ac37a5ed1bf9bb54cb6f3bdcfcb4e5d964c201589be6fc621dada1ca6fdc50e6"
+    },
+    {
+      "path": "data/test-00001-of-00003.parquet",
+      "size": 393409711,
+      "sha256": "d2c07a616eed30cef102a9af1759619b125efcd0556749b4043258a1cfd5612b"
+    },
+    {
+      "path": "data/test-00002-of-00003.parquet",
+      "size": 357963434,
+      "sha256": "5d146a440008b5e2caa7cb18a43486e9b685349ca6d41dce5bc22a15cb117de4"
+    },
+    {
+      "path": "data/train-00000-of-00009.parquet",
+      "size": 471962413,
+      "sha256": "5af19131e402231b253db85b61eaea7d54ae464af514e1169fcfaaa86ffc9eb3"
+    },
+    {
+      "path": "data/train-00001-of-00009.parquet",
+      "size": 448022029,
+      "sha256": "824599ff472acd7c1f5a1aff516fd9243bf4d5c46de55774ce6263428f1352bc"
+    },
+    {
+      "path": "data/train-00002-of-00009.parquet",
+      "size": 504852201,
+      "sha256": "d4e09f3a2c8f7a78687f28023d81a2f0d17a37de45acda34d921a04cf9c2490c"
+    },
+    {
+      "path": "data/train-00003-of-00009.parquet",
+      "size": 443807216,
+      "sha256": "b5d3a3bd7c86ae6927e3b8673314eb476bd766cb8836b76c7de505f88babb623"
+    },
+    {
+      "path": "data/train-00004-of-00009.parquet",
+      "size": 468562974,
+      "sha256": "17f42f548726cdb5ed7990b1b9c2bc5668e83f4bca57c226f73798ee1db5f16a"
+    },
+    {
+      "path": "data/train-00005-of-00009.parquet",
+      "size": 415150694,
+      "sha256": "17acb8df930d81813d85033f456007d1b4b53968f90209f62b0f4d1df000e338"
+    },
+    {
+      "path": "data/train-00006-of-00009.parquet",
+      "size": 504281776,
+      "sha256": "3c39916e3b20489a24ddf3d2b1989cd4c930ccac67bad755b4bdd13aeef0a319"
+    },
+    {
+      "path": "data/train-00007-of-00009.parquet",
+      "size": 520213271,
+      "sha256": "6d7f4743becb109b0cfd9143aa014ed016311c9877505b1687b4d95df3763b15"
+    },
+    {
+      "path": "data/train-00008-of-00009.parquet",
+      "size": 498469209,
+      "sha256": "454ee7cd1d60fe93c4485df80a4d8fe5f20a852d229f4a031d9fc6b3702041e9"
+    },
+    {
+      "path": "data/validation-00000-of-00001.parquet",
+      "size": 405616835,
+      "sha256": "7658c4b97171110f81f03ffd864185e91d6e922097679d4e9da72db96b3ab42a"
+    },
+    {
+      "path": "id2label.json",
+      "size": 902,
+      "sha256": "77fdf515f608f054fa8c5258b468f7ea19b28ca4770827dbe3bef5e7639348be"
+    },
+    {
+      "path": "label2color.json",
+      "size": 1297,
+      "sha256": "36fbde1d86a80f9fccd4392b0ce8a80535ef7e5d55614a1e4d8852a4180c8585"
+    }
+  ]
+}
