@@ -55,3 +55,54 @@ Record confirmed major problems here as they arise. For each resolved problem, r
 - **Final verified solution:** None yet.
 - **Closure evidence required:** Improved full-validation coverage and per-class overlap without unacceptable false positives, matching visual review, and explicit release criteria. Performance on unfamiliar photographs and a final frozen test evaluation remain unmeasured.
 - **Reference artifacts:** `rebuild/artifacts/20260922-010918/history.json` and `prediction-review/`.
+
+
+### F07 supporting evidence ? ordering audit, 2026-09-23
+
+The current 64-image-buffer reconstruction leaves 48.88% same-site adjacency and a final 128-image segment that is 96.80% site9 on average across ten epochs. A global-permutation proposal reduces adjacency to 6.93%, with every training image still present exactly once. Results: `rebuild/artifacts/ordering-audit/summary.md`. This establishes uneven site mixing, not that it caused the model-quality failure. No shuffling fix has been implemented or tested for accuracy; F07 remains open with no final verified solution.
+
+### F07 supporting evidence - isolated loader verification
+
+The proposed global loader passed all-pair source-byte/decode checks, ten-epoch permutation checks, and 16 seeded augmentation parity checks; project tests total 15 passing. Report: `rebuild/artifacts/global-loader-verification-20260923-142916/summary.md`. Active training still uses the existing buffer loader. This is verified data plumbing, not a verified model-quality solution; F07 remains open. Additional disposable cache storage is 4.28 GB.
+
+
+## F08 - GPU integration check incorrectly rejected AMP scale calibration
+
+- **Status:** Resolved in the diagnostic; no change to the training scaler policy.
+- **Problem:** The initial smoke check assumed gradients must be finite on the first mixed-precision attempt. The default scale overflowed, causing the check to fail despite scaler skip/reduction behavior.
+- **Final verified solution:** Check that an overflow attempt reduces the scale without changing the output-head weights, then require a finite gradient/parameter update within a bounded retry count. Keep true nonfinite-parameter or failure-to-recover errors fatal. Training separately records AMP skips and rejects epochs with no optimizer updates.
+- **Verification:** The GPU integration check recovered after one skipped attempt for batch size two and two for batch size one, then completed finite updates, evaluation, and state reload. Report: `rebuild/artifacts/global-training-check-20260923-144030/report.json`. All 18 project tests passed.
+- **Scope:** This fixes an overly strict verification assertion, not model accuracy. Global mode is now an optional training integration, but its ten-epoch model-quality experiment has not been run; F07 remains unresolved.
+
+
+### F07 update - global-shuffle training, 2026-09-24
+
+Run 20260924-044104 completes the previously pending global-loader experiment. Its best checkpoint is epoch 10: validation mean IoU 15.93%, coral precision 83.21%, recall 58.91%, and labeled-pixel accuracy 68.00%; 24/39 categories have positive IoU. The buffer ten-epoch baseline was 10.32%, 78.85%, 45.56%, and 63.80%, with 16 positive categories. All ten saved training orders and hashes were verified, and best-checkpoint metadata matches the history.
+
+This improves measured coverage but does not resolve F07: about 41.09% of annotated coral pixels remain missed, 16.79% of predicted coral pixels are non-coral, and branching-alive IoU regressed from 2.91% to 0.28%. Meandering-dead IoU fell from 0.44% to zero. Matching prediction-image review is pending. The experiment also changes augmentation RNG assignment, so the causal contribution of ordering alone is not isolated. No final verified solution is recorded. Earlier statements that the global experiment was unrun describe historical status and are superseded by this update.
+
+The run recorded seven AMP skips overall and zero in epoch 10; occasional skips with subsequent successful training do not reopen the resolved smoke-test assertion issue F08. No training policy change was made during this review.
+
+
+### F07 visual review completed - 2026-09-24
+
+Compared global ten-epoch sheets with the buffer baseline. Validation:2 has fewer conspicuous extra coral regions (predicted area 5.49% to 2.39%, target 1.66%), but validation:0 undercoverage worsens (3.07% to 1.22%, target 7.87%) and validation:1 still predicts no coral. Training:0 labels the central anemone as coral; training:2 still overpredicts coral. Better aggregate validation metrics do not resolve these specific failures. Area comparisons are not overlap scores.
+
+Full-validation branching-alive targets increasingly map to other coral types: global predictions assign 25.86% to acropora alive, 12.08% to other coral alive, and 9.98% to table acropora alive; 30.14% still become hard substrate. This substantiates subtype confusion despite better grouped coral metrics. The final verified solution remains none. A same-settings, fresh 20-epoch global duration experiment is recommended but unrun; no new training remedy is marked successful.
+
+
+### F07 update - completed global 20-epoch experiment
+
+Run 20260924-073711 selects epoch 19: mean IoU 17.63%, coral precision 82.12%, recall 56.31%. This improves class-averaged overlap over global ten epochs (15.93%) but reduces grouped recall (58.91% previously). Branching-alive IoU improves from 0.28% to 7.21%; rubble regresses from 32.12% to 18.49%, branching dead from 13.37% to 6.65%. Anemone and meandering dead remain at zero IoU. Epoch 20 has higher recall 73.87% but lower precision 76.13% and mean IoU 16.64%; it is not the selected best.pt. Matching epoch-19 image review is pending. Longer training has not resolved the overall quality failure; final verified solution remains none. No further training change is recorded as a fix.
+
+
+### F07 epoch-19 visual review and efficiency assessment
+
+Visual review is complete. Training anemone is partially recovered, but validation anemone IoU remains zero. Validation:0 introduces a large false table-acropora-dead region despite a closer total coral area; validation:1 still misses its small coral patch. Full-validation rubble-to-hard-substrate confusion increases from 22.44% to 48.76% of annotated rubble pixels. Final verified model-quality solution remains none. Proposed continuation/profiling/report automation concerns experiment efficiency, not a verified repair of these errors.
+
+## F09 - Training state cannot be resumed from current checkpoints
+
+- **Status:** Open workflow limitation.
+- **Problem:** train.py saves model state and inference/evaluation metadata, but omits optimizer, AMP scaler, and RNG state. Longer experiments repeat earlier epochs, and the final model is lost when it is not the best checkpoint.
+- **Evidence:** Inspected checkpoint-writing code; 20-epoch experiment started fresh and repeated the first ten epochs (matching recorded mean-IoU values). About 47-48 minutes of work could have been avoided with a suitable continuation checkpoint.
+- **Final verified solution:** None yet. Proposed resumable checkpoint support must be implemented and tested. Existing missing state cannot be reconstructed from best.pt; loading old weights into a new optimizer would be fine-tuning, not exact resume.

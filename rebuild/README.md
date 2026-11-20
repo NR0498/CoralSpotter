@@ -34,3 +34,17 @@ The tiny command repeatedly trains on four fixed 512-pixel crops. Its gate requi
 Model output channels 0–38 map to dataset IDs 1–39. Mask ID 0 is excluded from loss and metrics. Image input is PIL RGB, normalized with ImageNet mean/std. Full validation resizes to fit 1024×512, preserving aspect ratio, then restores logits to original mask dimensions. BatchNorm statistics are frozen to permit batch size 1 and stable small-batch training.
 
 Frontend design and deployment remain gated on model evaluation. Upload contribution collection and retraining are later milestones. No deployed service or validated model is claimed by the data milestone.
+
+## Optional global-shuffle experiment
+
+The default remains `--shuffle buffer`, preserving the historical 64-image-buffer behavior. The verified global cache can now be selected explicitly:
+
+```powershell
+.venv-model/Scripts/python rebuild/train.py --shuffle global --epochs 10 --batch-size 2 --crop 512 --seed 42
+```
+
+This starts a fresh experiment from pretrained weights. It does not resume an earlier checkpoint. The existing verified training cache is reused at `rebuild/.cache/global-loader-prototype.sqlite3`; `--global-cache PATH` can select another compatible cache. Missing or incompatible caches fail before model initialization, without silently falling back to another shuffle method. In a fresh checkout, prepare and verify the cache using `rebuild/verify_global_loader.py` after downloading/auditing data and running `rebuild/audit_ordering.py`.
+
+Global mode uses `Random(seed + zero_based_epoch)` independently of crop augmentation. Consequently the crop sequence differs from the historical shared-RNG buffer run. Architecture, loss, learning rate, crop policy, batch size, and official splits stay the same. `run-config.json`, checkpoint metadata, and per-epoch order files record provenance. The order-file SHA-256 is stored in history and checkpoints. Validation stays sequential, and test images remain outside training.
+
+Epoch summaries include `amp_skipped_updates`: mixed-precision gradient scaling can skip early overflow updates while reducing its scale. Persistent skips warrant investigation; an epoch with no optimizer updates fails instead of reporting success. The short GPU integration check (`rebuild/check_global_training.py`) exercises two disposable updates with batch sizes two and one; it is not an accuracy experiment and leaves no trained weights.
