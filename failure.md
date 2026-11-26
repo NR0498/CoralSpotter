@@ -106,6 +106,14 @@ Visual review is complete. Training anemone is partially recovered, but validati
 
 Two optional training changes now exist: a poly LR schedule with warm-up (`--lr-schedule poly`) and inverse-sqrt class weighting (`--class-weights inv-sqrt`). Both are tested for correct mechanics only. A 20-epoch global poly run started 2026-11-21 (`artifacts/20261121-011001`). No model-quality effect is established; neither is recorded as a solution. Correction to earlier summaries: seagrass and turbinaria have no validation pixels, so their IoU is undefined rather than zero. In the epoch-19 model, 9 classes with validation pixels have zero IoU.
 
+### F07 update - poly schedule, class weighting and production promotion (2026-11-26)
+
+Poly LR (run 20261121-011001) raised the best validation mean IoU from 17.63% to 21.16%, and coral recall from 56.31% to 71.68%. Adding inverse-sqrt class weights (20261125-111418) reached 23.38% (24.04% with flip TTA), recall 77.04% and 34/39 positive categories. Coral precision fell to 72.5–72.9%. On the official test split, evaluated once, the selected model scored 33.76% mean IoU with all 39 categories above zero.
+
+On validation, trash, other animal, sea urchin and dead clam still score zero. Seagrass and turbinaria are absent from validation, so any prediction of them scores 0 there.
+
+The model is served as production but fails 2 of 6 local release checks: coral precision below 75%, and a two-sided validation–test gap of 9.7 points, where test is higher. **Final verified solution: none yet.** Coverage and overlap improved substantially, but precision fell, rare categories remain weak, and performance on unfamiliar photographs is unmeasured. Visual review of the new model's prediction sheets has not been done.
+
 ## F09 - Training state cannot be resumed from current checkpoints
 
 - **Status:** Resolved for new runs (2026-11-21). Runs before this date cannot be resumed exactly.

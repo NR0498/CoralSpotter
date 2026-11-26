@@ -165,3 +165,25 @@ No Python runs on Vercel and photos never leave the visitor's device. Preprocess
 Measured on a validation photo in headless Edge: **98.8% pixel agreement** with Python ONNX Runtime, and coral cover 4.14% against 3.90%. The difference comes from canvas resizing compared with Pillow's bilinear resize. Time was 5.1 s for the first analysis, single-threaded WebAssembly; multi-threading turns on automatically if the site is served cross-origin isolated.
 
 The Dataset tab, feedback and mask editing need `serve.py` and are hidden in this build. A public deployment that collects contributions needs a hosted backend: object storage for photos and masks, a database for records, and authentication for review. The same `app.js` serves both modes; `window.CORALSPOTTER_CONFIG.mode` is `api` (default) or `browser`.
+
+## Current production model and results (2026-11-26)
+
+| Run | Settings | Best epoch | Val mean IoU | Coral P / R | Classes > 0 |
+|---|---|---|---|---|---|
+| 20260924-073711 | global, constant LR | 19 | 17.6% | 82.1% / 56.3% | 28/39 |
+| 20261121-011001 | global, poly LR (warm-up 500) | 20 | 21.2% (21.4% with TTA) | 78.9% / 71.7% | 29/39 |
+| **20261125-111418** | global, poly LR, inv-sqrt class weights | 20 | 23.4% (**24.0% with TTA**) | 72.5% / 77.0% | 34/39 |
+
+`promote.py --top 2` selected 20261125-111418 with flip TTA on validation, then evaluated it once on test: **mean IoU 33.8%**, coral precision 70.1%, recall 80.9%, pixel accuracy 71.0%, all 39 categories above zero. ONNX/PyTorch label agreement was 100.00%. Release checks: 4 of 6 pass.
+- **Coral precision 72.9% is below 75%.** This is a real trade-off: class weighting finds more coral but marks more non-coral as coral. The poly run without weights has 79.3% precision but lower IoU and recall.
+- **The validation–test gap is 9.7 points.** The check is two-sided, but here test is *higher*, which is not overfitting. Two causes:
+  1. Seagrass and turbinaria have no validation pixels, so any prediction of them scores IoU 0 and still counts in the validation mean.
+  2. Test contains far more categories the model handles well; for example algae-covered substrate is 10.3% of test pixels against 1.9% of validation (IoU 0.52 vs 0.18).
+
+  A one-sided rule (fail only when test < validation − 4) is proposed but not applied without approval.
+
+Treat validation as the conservative estimate; it is small (166 images) and differs in category mix.
+
+### Windows logon task
+
+The scheduled task **"CoralSpotter training queue"** (current user, 2 minutes after logon) runs `pythonw rebuild\run_queue.py` from the project folder. It resumes any unfinished experiment after a reboot and exits immediately when all runs are complete; it was verified once by triggering it manually (exit code 0, both runs skipped). Manage it with `Get-ScheduledTask -TaskName 'CoralSpotter training queue'`, `Disable-ScheduledTask …` or `Unregister-ScheduledTask …`. The dashboard server is not started automatically; run `python rebuild/serve.py` when needed.

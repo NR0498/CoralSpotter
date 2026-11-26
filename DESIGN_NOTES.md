@@ -38,11 +38,15 @@ Field-level data format: [rebuild/DASHBOARD_DATA.md](rebuild/DASHBOARD_DATA.md).
 
 ## 4. Numbers and wording rules
 
-- Current best (validation): **mean IoU 17.6%**, **coral precision 82.1%**, **coral recall 56.3%**, pixel accuracy 67.7%. 28/39 categories score above zero. **9 categories with validation pixels are never correctly predicted**: trash, other coral dead, other animal, clam, sea cucumber, anemone, sea urchin, meandering dead, dead clam. **Seagrass and turbinaria do not appear in validation at all**, so their score is undefined (`null`). Show them as "not measured", not as 0. Expect these numbers to change after retraining (step 2), so read them from the data and don't hard-code them.
+- **Production model (2026-11-26):** validation mean IoU **24.0%**, coral precision 72.9%, coral recall 77.0%. Test (one-time) mean IoU **33.8%**, precision 70.1%, recall 80.9%. Read these from `/production` or `production.json`; don't hard-code them.
+- **Validation is the conservative number.** Test scores higher because of category mix, not overfitting. If both are shown, label them clearly, and don't call the test number "accuracy".
+- **Release status: not approved** (4/6 checks). Show the checks list; the two failures are coral precision below 75% and a validation–test gap check that flags test being *higher*.
+- On validation, 4 categories with pixels still score zero: trash, other animal, sea urchin, dead clam. **Seagrass and turbinaria have no validation pixels.** Any prediction of them scores 0 there, so show them as "not measured" (the dashboard uses `annotated_pixels === 0`). On test, all 39 categories score above zero.
+- The production model favours recall: it finds most coral but over-marks some non-coral as coral. Wording such as "may overestimate coral cover" is honest.
 - "Coral precision/recall" counts **any coral as coral**. The coral *type* may still be wrong. Label it something like "coral vs not-coral".
 - **Confidence is uncalibrated** (max softmax). Show it as relative (a heatmap, or "low/medium/high") and never as "X% sure" or "probability correct".
 - `null` means *undefined* (for example, a category absent from validation) and is not the same as 0. Show it as "n/a" or "—".
-- All scores come from the **validation** split. No test-set score exists yet; don't label anything "test accuracy".
+- Run comparisons and per-category charts use the **validation** split. Only the production model has a test score (evaluated once). Never present test numbers for other runs.
 - Show `manifest.json → limitations[]` somewhere visible, such as an "About the model" panel.
 - Coral cover % is the share of **image pixels**, not seabed area. Perspective and photo framing affect it.
 
@@ -105,3 +109,4 @@ Field-level data format: [rebuild/DASHBOARD_DATA.md](rebuild/DASHBOARD_DATA.md).
 - **2026-11-23**: Local dashboard (Analyze / Models / Dataset), contribution store and `promote.py` added. New endpoints `/production` and `/contributions/*`. Runs carry a `complete` flag. ModelInfo carries `tta`. See sections 7–8.
 - **2026-11-23**: Mask editor, `POST /contributions/{id}/label`, `label_source` on contributions, `by_label_source` in stats. Training can now consume reviewed contributions (`--extra-train`), with Coralscapes duplicates excluded.
 - **2026-11-25**: Static Vercel build with in-browser inference (`build_web.py`, `browser-inference.js`); config-driven `api`/`browser` modes in `app.js`.
+- **2026-11-26**: Production model promoted (weighted poly run + TTA). Section 4 numbers updated. Per-category chart shows categories absent from validation as "not in val.". The Vercel build uses the production bundle (browser agreement with Python 98.3%, about 4.5 s per photo with TTA).

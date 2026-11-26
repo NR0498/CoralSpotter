@@ -8,4 +8,14 @@ The unused Streamlit app, synthetic examples, detector, classifier, and their de
 
 The new pipeline predicts 39 dataset categories, including coral growth forms, genera, visible conditions, and surrounding objects. It does not promise exact species identification or reliable predictions for every image type.
 
-Model evaluation precedes frontend design and deployment. No production-ready trained model or deployed workflow is available yet.
+## Current status (2026-11-26)
+
+- **Production model:** run `20261125-111418`, epoch 20 (DeepLabV3-MobileNetV3; global shuffle, poly LR, inverse-sqrt class weights; flip test-time augmentation), served as ONNX.
+  - Validation mean IoU **24.0%**, coral precision 72.9%, coral recall 77.0%.
+  - Official test split, evaluated once: mean IoU **33.8%**, coral precision 70.1%, coral recall 80.9%.
+  - It passes 4 of 6 local release checks, so it is marked **not release-approved** (see `rebuild/production/production.json`).
+- **Local dashboard:** `python rebuild/serve.py`, then http://127.0.0.1:8000/. Analyze photos, compare models, and grow a reviewed dataset with feedback and mask corrections.
+- **Static Vercel build:** `python rebuild/build_web.py`. The model runs in the visitor's browser; it has not been deployed yet.
+- Quality is still limited: this is a showcase and learning project, not a field-validated survey tool. See [failure.md](failure.md) (F07).
+
+Start with the [runbook](rebuild/README.md), the [dashboard data contract](rebuild/DASHBOARD_DATA.md) and the [design notes](DESIGN_NOTES.md).

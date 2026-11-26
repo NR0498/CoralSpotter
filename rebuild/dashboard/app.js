@@ -361,11 +361,12 @@ function drawClassBars(classes) {
   const sorted = [...classes].sort((a, b) => (b.iou ?? -1) - (a.iou ?? -1));
   $('#class-bars').innerHTML = sorted.map((c) => {
     const color = labels.find((l) => l.id === c.id)?.color || [120, 120, 120];
-    const measured = c.iou !== null && c.iou !== undefined;
-    return `<div class="bar" title="${esc(c.name)}: IoU ${measured ? pct(c.iou) : 'not measured'}">
+    // A category with no validation pixels can only score 0 (or n/a); show it as not measured.
+    const measured = c.iou !== null && c.iou !== undefined && c.annotated_pixels !== 0;
+    return `<div class="bar" title="${esc(c.name)}: IoU ${measured ? pct(c.iou) : 'not measured (no validation pixels)'}">
       <span class="label">${esc(c.name)}</span>
       <span class="track"><span class="fill" style="width:${measured ? (c.iou * 100).toFixed(1) : 0}%;background:${rgb(color)}"></span></span>
-      <span class="num">${measured ? pct(c.iou, 0) : 'n/a'}</span></div>`;
+      <span class="num">${measured ? pct(c.iou, 0) : c.annotated_pixels === 0 ? 'not in val.' : 'n/a'}</span></div>`;
   }).join('');
 }
 
