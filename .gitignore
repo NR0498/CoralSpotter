@@ -3,8 +3,14 @@ __pycache__/
 .pytest_cache/
 rebuild/data/
 rebuild/artifacts/
+rebuild/dashboard-data/
+rebuild/onnx/
 rebuild/.cache/
 *.partial
 /changes.md
 /teach.md
 /rebuild/download-manifest.partial.json
+rebuild/contributions/
+rebuild/production/model/
+rebuild/production/model.staging/
+rebuild/web-dist/

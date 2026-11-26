@@ -19,8 +19,9 @@ def main():
     args = parser.parse_args()
     torch.set_num_threads(4)
     checkpoint = torch.load(args.checkpoint, map_location='cpu', weights_only=True)
-    if checkpoint['metadata']['config']['tiny']:
-        raise ValueError('Tiny-overfit checkpoints are not generalization candidates')
+    config = checkpoint['metadata']['config']
+    if config.get('tiny') or config.get('smoke'):
+        raise ValueError('Tiny-overfit and smoke checkpoints are not generalization candidates')
     model = build_model().to(args.device)
     model.load_state_dict(checkpoint['state_dict'])
     started = time.perf_counter()

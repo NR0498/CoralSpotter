@@ -1,0 +1,1 @@
+{"promoted_at": "2026-11-25T19:14:19", "run_id": "20261125-111418", "epoch": 20, "tta": true, "checkpoint_sha256": "1356d7650660fe7e41e1c78b3096e5edd7e02e6866e5cfd80c6dd8a8d853fd0a", "release_approved": false, "validation_mean_iou": 0.24037853115225993, "test_mean_iou": 0.33757272750115663}

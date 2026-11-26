@@ -1,0 +1,4 @@
+# Needed only to create ONNX bundles (on the training machine), in addition to requirements-serve.txt.
+-r requirements-serve.txt
+onnx==1.17.0
+onnxruntime==1.20.1

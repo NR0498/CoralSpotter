@@ -43,3 +43,11 @@ def metrics(confusion):
             'coral_precision': float(coral_tp / predicted) if predicted else None,
             'coral_recall': float(coral_tp / actual) if actual else None,
             'confusion_matrix': confusion.cpu().tolist()}
+
+
+def segment_logits(model, x, tta=False):
+    """Main-head logits at input size; with tta, average with the horizontally flipped pass."""
+    logits = model(x)['out']
+    if tta:
+        logits = (logits + torch.flip(model(torch.flip(x, dims=[3]))['out'], dims=[3])) / 2
+    return logits
