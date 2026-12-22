@@ -14,3 +14,8 @@ rebuild/contributions/
 rebuild/production/model/
 rebuild/production/model.staging/
 rebuild/web-dist/
+
+# Keep only the root README.md tracked
+README.md
+README.*.md
+!/README.md
