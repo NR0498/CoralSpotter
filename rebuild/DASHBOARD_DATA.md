@@ -81,3 +81,27 @@ Errors: `413` for uploads over 25 MB; `422` for an unreadable image, a side unde
 Additions (2026-11-23): Contribution gains `label_source` (`model_pseudo_label` | `human_corrected`) and `corrected_at`. Stats gain `by_label_source`. Item files add `corrected_label.png` (404 until a correction is saved). The export manifest has `label_source` (`model_pseudo_label`, `human_corrected` or `mixed`), `items_by_label_source`, `dataset_duplicate_check{method, excluded{<split>_exact, <split>_near}}` and `wrong_category_pixels_set_unlabelled`.
 
 Note (2026-11-26): a category with `annotated_pixels: 0` in validation can still have `iou: 0` (rather than `null`) when the model predicts it. Treat any category with zero annotated pixels as "not measured", whatever its IoU value. This applies to seagrass and turbinaria for the production model.
+
+Additions (2026-11-27):
+- `POST /predict?images=true` also returns `images.labels`, a greyscale PNG of raw label IDs 1–39 at the output size, used for client-side annotation and editing.
+- `production.json` criteria use `max_test_shortfall_below_validation`, a one-sided check (`value` = validation − test, so a negative value means test is higher). `observed` is a readable sentence.
+- The production bundle's `model.json` carries `model.release_approved` from promotion.
+- Limitation text changed to "Run comparisons use the official validation split; only the promoted production model has a test score, evaluated once."
+
+## Cloud API (`/api`, build_web.py --cloud)
+
+All routes except `/api/health` require `Authorization: Bearer <Clerk session token>`.
+
+| Route | Who | Notes |
+|---|---|---|
+| `GET /api/health` | anyone | `{status}` |
+| `GET /api/me` | signed in | `{id, role: contributor|reviewer, can_review, contributions_today, daily_limit}` |
+| `POST /api/contributions` | signed in | multipart `photo` (JPEG ≤ 2048 px), `labels` (PNG IDs 1–39), `confidence` (PNG 0–255), `summary` (PredictionSummary JSON); ≤ 4 MB; 429 over the daily quota → `{id, created}` |
+| `GET /api/contributions/stats` | signed in | same shape as the local `/contributions/stats` |
+| `GET /api/contributions?limit&offset&status` | signed in | items add `contributor_id`, `label_width/height`, `reviewed_by/at`, and signed `thumb_url`/`overlay_url` (10 min) |
+| `GET /api/contributions/{id}` | signed in | one item |
+| `POST /api/contributions/{id}/feedback` | contributor of the item or a reviewer | same body as local |
+| `POST /api/contributions/{id}/label` | contributor of the item or a reviewer | PNG at `label_width×label_height`, IDs 0–39 |
+| `POST /api/contributions/{id}/review` | reviewer | `{status}`; records `reviewed_by`, `reviewed_at` |
+
+Errors: 401 (no or invalid session), 403 (role or ownership), 404, 413, 422 (validation), 429 (quota), 502 (storage unavailable; no upstream details).

@@ -1,11 +1,11 @@
 {
-  "schema_version": 1,
-  "note": "Proposed release gate for the local showcase. Tighten before any real-world use. Validation selects; test is evaluated once per (checkpoint, tta) and only checks generalisation.",
+  "schema_version": 2,
+  "note": "Release gate for the local showcase. Tighten before any real-world use. Validation selects; test is evaluated once per (checkpoint, tta) and only checks generalisation. 2026-11-26: precision mark lowered 0.75 -> 0.70 and the generalisation check made one-sided (test may exceed validation), both at the owner's request.",
   "min_validation_mean_iou": 0.15,
-  "min_validation_coral_precision": 0.75,
+  "min_validation_coral_precision": 0.70,
   "min_validation_coral_recall": 0.5,
   "min_test_mean_iou": 0.13,
-  "max_validation_test_mean_iou_gap": 0.04,
+  "max_test_shortfall_below_validation": 0.04,
   "min_onnx_label_agreement": 0.999,
   "must_not_regress_production": true
 }

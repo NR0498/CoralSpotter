@@ -102,8 +102,8 @@ def test_api_contribution_flow(predictor, tmp_path):
     store.close()
 
 
-CRITERIA = {'min_validation_mean_iou': 0.15, 'min_validation_coral_precision': 0.75, 'min_validation_coral_recall': 0.5,
-            'min_test_mean_iou': 0.13, 'max_validation_test_mean_iou_gap': 0.04, 'min_onnx_label_agreement': 0.999,
+CRITERIA = {'min_validation_mean_iou': 0.15, 'min_validation_coral_precision': 0.70, 'min_validation_coral_recall': 0.5,
+            'min_test_mean_iou': 0.13, 'max_test_shortfall_below_validation': 0.04, 'min_onnx_label_agreement': 0.999,
             'must_not_regress_production': True}
 
 
@@ -112,7 +112,11 @@ def test_release_criteria():
     checks = check_criteria(CRITERIA, good_val, {'mean_iou': 0.18}, 0.9999, None)
     assert all(c['passed'] for c in checks) and len(checks) == 6
     overfit = check_criteria(CRITERIA, good_val, {'mean_iou': 0.14}, 0.9999, None)
-    assert [c['passed'] for c in overfit].count(False) == 1          # gap 6 points
+    assert [c['passed'] for c in overfit].count(False) == 1          # test 6 points below validation
+    better_on_test = check_criteria(CRITERIA, good_val, {'mean_iou': 0.30}, 0.9999, None)
+    assert all(c['passed'] for c in better_on_test)                  # test above validation is not overfitting
+    legacy = {k: v for k, v in CRITERIA.items() if k != 'max_test_shortfall_below_validation'} | {'max_validation_test_mean_iou_gap': 0.04}
+    assert all(c['passed'] for c in check_criteria(legacy, good_val, {'mean_iou': 0.18}, 0.9999, None))
     regress = check_criteria(CRITERIA, good_val, {'mean_iou': 0.18}, 0.9999, {'run_id': 'old', 'validation': {'mean_iou': 0.21}})
     assert not regress[-1]['passed'] and regress[-1]['description'].startswith('Not worse')
 

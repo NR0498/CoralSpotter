@@ -100,7 +100,9 @@ def create_app(predictor, dashboard_dir=None, cors_origins=('http://localhost:30
         if images:
             body['images'] = {'mask': encode(prediction.color_mask(predictor.palette), 'PNG'),
                               'overlay': encode(prediction.overlay(image, predictor.palette), 'JPEG'),
-                              'confidence': encode(Image.fromarray((prediction.confidence * 255).astype('uint8')), 'PNG')}
+                              'confidence': encode(Image.fromarray((prediction.confidence * 255).astype('uint8')), 'PNG'),
+                              # Raw greyscale label IDs (1-39) for client-side annotation and editing.
+                              'labels': encode(Image.fromarray(prediction.label_map), 'PNG')}
         return body
 
     def require_store():

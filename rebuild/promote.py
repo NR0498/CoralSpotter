@@ -71,13 +71,18 @@ def check_criteria(criteria, validation, test, agreement, current):
         ('Validation coral precision ≥ {:.0%}', criteria['min_validation_coral_precision'], validation['coral_precision'], lambda v, t: v >= t),
         ('Validation coral recall ≥ {:.0%}', criteria['min_validation_coral_recall'], validation['coral_recall'], lambda v, t: v >= t),
         ('Test mean IoU ≥ {:.0%}', criteria['min_test_mean_iou'], test['mean_iou'], lambda v, t: v >= t),
-        ('Validation–test mean IoU gap ≤ {:.0%}', criteria['max_validation_test_mean_iou_gap'],
-         abs(validation['mean_iou'] - test['mean_iou']), lambda v, t: v <= t),
+        # One-sided: only a test score *below* validation suggests overfitting to the validation split.
+        ('Test mean IoU not more than {:.0%} below validation',
+         criteria.get('max_test_shortfall_below_validation', criteria.get('max_validation_test_mean_iou_gap')),
+         validation['mean_iou'] - test['mean_iou'], lambda v, t: v <= t),
         ('ONNX label agreement with PyTorch ≥ {:.1%}', criteria['min_onnx_label_agreement'], agreement, lambda v, t: v >= t),
     ]
     out = [{'description': text.format(threshold), 'threshold': threshold, 'value': value,
             'observed': f'{value:.2%}', 'passed': bool(value is not None and rule(value, threshold))}
            for text, threshold, value, rule in checks]
+    shortfall = out[4]
+    shortfall['observed'] = (f'test is {-shortfall["value"]:.2%} points above validation' if shortfall['value'] < 0
+                             else f'test is {shortfall["value"]:.2%} points below validation')
     if criteria.get('must_not_regress_production') and current:
         previous = current['validation']['mean_iou']
         out.append({'description': f'Not worse than current production ({current["run_id"]}, {previous:.2%} validation mean IoU)',
@@ -143,8 +148,14 @@ def main():
     if current and not next(c for c in checks if c['description'].startswith('Not worse'))['passed']:
         shutil.rmtree(staging)
         raise SystemExit('Selected model is worse than the current production model; production left unchanged')
+    # The bundle's own metadata carries the release decision, so every runtime (server, browser) shows it.
+    bundle['model']['release_approved'] = approved
+    bundle['model']['release_criteria'] = 'release-criteria.json'
+    (staging / 'model.json').write_text(json.dumps(bundle, indent=2))
     target = PRODUCTION / 'model'
     shutil.rmtree(target, ignore_errors=True)
+    if target.exists():
+        raise SystemExit(f'{target} is in use (stop serve.py first); production left unchanged')
     staging.replace(target)
     record = {'schema_version': 1, 'promoted_at': time.strftime('%Y-%m-%dT%H:%M:%S'),
               'run_id': choice['run']['run_id'], 'epoch': choice['run']['best_epoch'], 'tta': choice['tta'],

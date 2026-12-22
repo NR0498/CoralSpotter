@@ -100,7 +100,48 @@ Field-level data format: [rebuild/DASHBOARD_DATA.md](rebuild/DASHBOARD_DATA.md).
 - `tta: true` means each photo is predicted twice (normal and mirrored) and averaged. It is slightly slower and slightly more accurate. Show it as a technical detail, not a headline.
 - Release approval is a local showcase gate (`release-criteria.json`), not field validation. Keep the limitations panel visible even when the model is approved.
 
-## 9. Change log
+## 9. Implemented design: field-guide edition (2026-11-27)
+
+The dashboard now uses the field-guide design. It was first designed in Claude Design (project "CoralSpotter — Field Guide Dashboard", pages `Home.dc.html` and `Analyze Pipeline.dc.html`), then built into `rebuild/dashboard/`. Note that the standalone Claude Design connector stops working on 2026-12-14, so the code in the repo is the source of truth.
+
+- **Palette (oklch):**
+
+  | Token | Value |
+  |---|---|
+  | paper | 0.972 0.018 95 |
+  | card | 0.99 0.01 95 |
+  | ink | 0.24 0.035 155 |
+  | muted | 0.45 0.035 150 |
+  | line | 0.86 0.025 110 |
+  | reef green | 0.42 0.085 158 |
+  | reef-soft | 0.92 0.04 150 |
+  | sun yellow | 0.86 0.15 95 |
+  | sun-soft | 0.95 0.07 95 |
+  | sun-ink | 0.36 0.08 85 |
+  | error | 0.5 0.15 30 |
+
+  Yellow marks the *current* step, key numbers and the production model; green marks completed steps and primary actions.
+- **Type:** Newsreader for headings and big numbers, IBM Plex Sans for UI, IBM Plex Mono for tensor shapes, timings and eyebrows. Fonts load from Google Fonts, with system fallbacks when offline.
+- **Audience:** ML learners and portfolio reviewers. Technical readouts are visible on every stage, each with a one-sentence plain explanation.
+- **Pages:** Home, Analyze, Models, Dataset (server mode only). Routing uses URL hashes (`#home`, `#analyze`, …).
+- **Annotated image:** numbered markers sit at the densest area of each category (top 10 by area; algae and seagrass always when present). Outlines are drawn in ink. The legend explains each category from `categories.js`. Algae wording: one category, *where* algae grow, not which species.
+- **Category colours** stay the official Coralscapes palette inside images and swatches. The field-guide palette is for the interface only.
+- **Ideas not yet built:**
+  - a "replay pipeline slowly" control;
+  - per-class probability maps for the top 3 categories (needs extra model outputs);
+  - a dark theme;
+  - keyboard shortcuts in the mask editor.
+
+## 10. Sign-in and hosted contributions (cloud mode, 2026-11-27)
+
+- The nav shows **Sign in**, or the user's name plus a role chip (`reviewer` chip in green) and **Sign out**. Hovering the chip shows today's contributions against the daily limit.
+- Signed out: analysis works fully, and a note under the upload area invites people to sign in to contribute. The Dataset tab and the contribute checkbox stay hidden.
+- Signed in: "Add this photo…" is ticked by default. During stage 7 the status reads "saving to dataset…". The photo goes up downscaled (≤ 2048 px, re-encoded, so no location data). If the upload fails, analysis still completes, with a warning in the field notes.
+- Dataset tab: everyone signed in sees stats and the gallery. **Accept/Reject appear only for reviewers.** Thumbnails come from 10-minute signed links, so a page left open will eventually show broken images until it is refreshed. A future design could refresh links on demand.
+- Privacy copy for cloud mode: "Analysis runs in your browser. Contributed photos are re-encoded without location or camera data and stored privately; nothing is used for training until a reviewer accepts it."
+- Design ideas not built: a reviewer queue (filter "unreviewed" with keyboard accept/reject), contributor profile pages, and showing each tile's contributor display name (it currently stores only the Clerk user ID).
+
+## 11. Change log
 
 - **2026-11-20**: Inference API, dashboard data export and data format created (`predict.py`, `serve.py`, `export_dashboard_data.py`).
 - **2026-11-21**: ONNX bundle (`export_onnx.py`, `onnx_predict.py`) checked against PyTorch: 99.9996% label agreement at the same resolution, ≥99.65% against full-resolution evaluation, coral cover within 0.0001. Responses now include `runtime` (`pytorch` / `onnxruntime`). Deployment options for Vercel added (section 2).
@@ -110,3 +151,5 @@ Field-level data format: [rebuild/DASHBOARD_DATA.md](rebuild/DASHBOARD_DATA.md).
 - **2026-11-23**: Mask editor, `POST /contributions/{id}/label`, `label_source` on contributions, `by_label_source` in stats. Training can now consume reviewed contributions (`--extra-train`), with Coralscapes duplicates excluded.
 - **2026-11-25**: Static Vercel build with in-browser inference (`build_web.py`, `browser-inference.js`); config-driven `api`/`browser` modes in `app.js`.
 - **2026-11-26**: Production model promoted (weighted poly run + TTA). Section 4 numbers updated. Per-category chart shows categories absent from validation as "not in val.". The Vercel build uses the production bundle (browser agreement with Python 98.3%, about 4.5 s per photo with TTA).
+- **2026-11-27**: Field-guide redesign implemented, with a Home page, the live 7-stage Analyze pipeline and annotated field notes. Release criteria were changed at the owner's request (precision ≥ 70%, one-sided generalisation check), and the production model is now approved (6/6 checks). `/predict` returns `images.labels`.
+- **2026-11-27**: Cloud mode added: Clerk sign-in, Supabase storage, `/api` FastAPI function, contributor and reviewer roles, cloud training export.

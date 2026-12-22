@@ -187,3 +187,44 @@ Treat validation as the conservative estimate; it is small (166 images) and diff
 ### Windows logon task
 
 The scheduled task **"CoralSpotter training queue"** (current user, 2 minutes after logon) runs `pythonw rebuild\run_queue.py` from the project folder. It resumes any unfinished experiment after a reboot and exits immediately when all runs are complete; it was verified once by triggering it manually (exit code 0, both runs skipped). Manage it with `Get-ScheduledTask -TaskName 'CoralSpotter training queue'`, `Disable-ScheduledTask …` or `Unregister-ScheduledTask …`. The dashboard server is not started automatically; run `python rebuild/serve.py` when needed.
+
+## Dashboard redesign: field-guide edition (2026-11-27)
+
+The dashboard (`rebuild/dashboard/`) is a no-build static site in a cream, reef-green and sunlit-yellow field-guide style (Newsreader, IBM Plex Sans and IBM Plex Mono). It was designed in Claude Design first; that project holds the Home and Analyze Pipeline pages. It is split into modules:
+
+| File | Role |
+|---|---|
+| `core.js` | config (`api`/`browser` mode), helpers, cached data, routing, model badge |
+| `home.js` | Home: what CoralSpotter does, live headline numbers, the 7-step pipeline, the 39-category field guide, training story, limits |
+| `analyze.js` | Analyze: the live pipeline timeline, annotated field notes, feedback, mask correction |
+| `models.js`, `dataset.js` | production model and runs; contributed dataset (server mode only) |
+| `categories.js` | field-guide notes and groups for all 39 categories |
+| `browser-inference.js` | `CoralSteps` (decode, resize, normalise; used in both modes) and `CoralBrowser` (onnxruntime-web) |
+
+**Live pipeline (Analyze).** Each stage card appears as it finishes, with a measured time, a monospace tensor readout and an image:
+1. decode, with EXIF orientation;
+2. resize to fit 1024×512;
+3. normalise, showing each channel and its mean;
+4. the model, showing the input and its mirror for flip TTA, with a live timer;
+5. the softmax confidence heatmap;
+6. the argmax label mask;
+7. annotated field notes.
+
+Stage 7 draws region outlines and up to 10 numbered markers at the densest area of each category; algae-covered substrate and seagrass are always marked when present. It adds a legend with field-guide notes, group, area and confidence. Hovering a legend row highlights that category. Fill, outline and view controls are available, as is a PNG download. In server mode, mask correction and feedback follow. Stages 1–3 run in the page in both modes. Stage 4 runs on the server (`/predict` now also returns raw `images.labels`) or in the browser. A 140 ms pause between stages only paces the display; the times shown are measured compute times.
+
+**Verified** with headless Edge, driven over the DevTools protocol so the screenshot waits for completion:
+- Server mode: all 7 stages finish on a validation photo, with 10 markers, 20 legend rows, and the editor and feedback present; no console errors.
+- Browser (Vercel) mode: all 7 stages finish fully client-side in about 8 s, including the model download; editor, feedback and the Dataset page are hidden.
+
+`build_web.py` copies every dashboard module and injects the browser config at the `<!-- coralspotter:config -->` marker; files starting with `_` are skipped.
+
+**Release criteria (owner request, 2026-11-26).** The coral-precision mark was lowered from 75% to 70%, and the generalisation check became one-sided: it fails only if test is more than 4 points *below* validation. Re-promotion reused the cached validation and test results, so test was not re-scored. All 6 checks now pass, and promotion writes `release_approved` into the bundle's `model.json` so the server and browser badges agree.
+
+## Online storage and reviewer login (cloud mode, 2026-11-27)
+
+`build_web.py --cloud` adds **Clerk** sign-in and hosted contributions on **Supabase** (Postgres records and a private Storage bucket) through a **FastAPI function on Vercel** (`rebuild/cloud/`). Owner decisions: Clerk for login, Supabase for storage, and signed-in users only for contributing.
+- Signed-in users can contribute and can rate or correct their own items.
+- Users with Clerk public metadata `role: reviewer` can accept or reject any item.
+- Browser inference is unchanged.
+
+Setup, environment variables, the security model and the training export (`python -m cloud.export_accepted`) are in [cloud/README.md](cloud/README.md); the database schema is [cloud/schema.sql](cloud/schema.sql). Local `serve.py` mode (SQLite store) is unchanged.

@@ -1,0 +1,7 @@
+# Vercel Python function for the CoralSpotter cloud API (copied to web-dist/requirements.txt)
+cryptography==50.0.2
+fastapi==0.115.12
+httpx==0.28.1
+pillow==11.3.0
+pyjwt[crypto]==2.10.1
+python-multipart==0.0.20

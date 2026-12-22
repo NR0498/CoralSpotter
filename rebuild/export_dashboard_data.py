@@ -21,7 +21,7 @@ CURVE_KEYS = ['mean_loss', 'mean_iou', 'coral_precision', 'coral_recall', 'epoch
               'amp_skipped_updates', 'sampled_train_coral_fraction', 'peak_gpu_mb',
               'learning_rate_end']
 LIMITATIONS = [
-    'All model scores are on the official validation split; no test-split evaluation is included.',
+    'Run comparisons use the official validation split; only the promoted production model has a test score, evaluated once.',
     'The official test split contains one exact duplicate pair (test:254, test:256).',
     'Grouped coral precision/recall does not require the correct coral subtype.',
     'Performance on photographs unlike Coralscapes has not been measured.',

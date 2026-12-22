@@ -4,134 +4,153 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CoralSpotter</title>
+  <meta name="description" content="CoralSpotter labels every pixel of an underwater reef photo with one of 39 categories and shows each step of the pipeline.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <!-- coralspotter:config -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="categories.js" defer></script>
+  <script src="browser-inference.js" defer></script>
+  <script src="core.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="home.js" defer></script>
+  <script src="analyze.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="dataset.js" defer></script>
+  <script src="main.js" defer></script>
 </head>
 <body>
-  <header class="top">
-    <div class="brand"><span class="logo" aria-hidden="true">◐</span> CoralSpotter</div>
-    <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="analyze" aria-selected="true">Analyze</button>
-      <button role="tab" data-tab="models" aria-selected="false">Models</button>
-      <button role="tab" data-tab="dataset" aria-selected="false">Dataset <span id="dataset-count" class="pill">0</span></button>
-    </nav>
-    <div id="model-badge" class="badge">loading model…</div>
-  </header>
+  <nav class="nav">
+    <div class="wrap navrow">
+      <a href="#home" class="brand" data-page="home"><span class="serif">CoralSpotter</span><span class="chip">field guide</span></a>
+      <div class="navlinks">
+        <a href="#home" class="navlink" data-page="home">Home</a>
+        <a href="#analyze" class="navlink" data-page="analyze">Analyze</a>
+        <a href="#models" class="navlink" data-page="models">Models</a>
+        <a href="#dataset" class="navlink server-only" data-page="dataset">Dataset <span id="dataset-count" class="count">0</span></a>
+      </div>
+      <div class="navright"><span id="model-badge" class="chip">loading model…</span><span id="auth-area" class="authbox" hidden></span></div>
+    </div>
+  </nav>
 
   <main>
+    <!-- HOME -->
+    <div class="page" id="page-home" hidden>
+      <section class="wrap hero">
+        <div class="herocopy">
+          <span class="eyebrow">Semantic segmentation · 39 reef categories</span>
+          <h1 class="h1">Every pixel of a reef photo, <span class="hl">named and explained</span>.</h1>
+          <p class="lede">CoralSpotter labels each pixel of an underwater survey photo as coral, algae, sand, fish and 35 other categories, then shows you every step the model took to get there.</p>
+          <div class="actions-row"><a href="#analyze" class="btn" data-page="analyze">Analyze a reef photo</a><a href="#models" class="btn ghost" data-page="models">See how it was trained</a></div>
+        </div>
+        <figure class="herofig" id="home-hero-figure"><div class="ph"><span class="phlabel">reef photo · annotation · prediction</span></div></figure>
+      </section>
+      <section class="wrap"><div class="statgrid" id="home-stats"></div></section>
+      <section class="wrap block">
+        <div class="sechead"><span class="eyebrow">How it works</span><h2 class="h2">From photo to field notes in seven steps</h2></div>
+        <div class="steps" id="home-steps"></div>
+      </section>
+      <section class="wrap block">
+        <div class="cols2 bottom guidehead">
+          <div class="stack">
+            <span class="eyebrow">What the model can name</span>
+            <h2 class="h2">A field guide of 39 categories</h2>
+            <p class="lede">Coral is split by growth form and condition — alive, bleached or dead — so a survey can see not just how much coral there is, but how healthy it looks.</p>
+          </div>
+          <p class="note">Algae appear as one category, <b>algae-covered substrate</b>. The model shows where algae overgrow rock, rubble and dead coral, but it cannot tell algae species apart. Seagrass is a flowering plant and has its own category. Hover a name for its field note.</p>
+        </div>
+        <div class="guide" id="home-guide"></div>
+      </section>
+      <section class="wrap block">
+        <div class="card storycard cols2 top">
+          <div class="stack"><span class="eyebrow">Training story</span><h2 class="h2 small">Each change tested on its own</h2>
+            <p class="muted">Every run is scored on the official validation split. The test split was scored once, for the final model only.</p></div>
+          <div class="stack" id="home-story"></div>
+        </div>
+      </section>
+      <section class="wrap block cols2 top">
+        <div class="stack"><span class="eyebrow">Honest limits</span><h2 class="h2 small">What this model is not</h2>
+          <p class="muted">A learning and portfolio project: useful for exploring reef photos and how segmentation works, not a field-validated survey instrument.</p></div>
+        <ul class="limits" id="home-limits"></ul>
+      </section>
+    </div>
+
     <!-- ANALYZE -->
-    <section id="tab-analyze" class="tab" role="tabpanel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Analyze a reef photo</h2>
+    <div class="page" id="page-analyze" hidden>
+      <section class="wrap pagehead cols2 bottom">
+        <div class="stack"><span class="eyebrow">Analyze · live pipeline</span><h1 class="h1">Watch the model read your reef photo</h1>
+          <p class="lede">Each stage appears as it finishes, with what happened, the tensor it produced and how long it took.</p></div>
+        <div class="stack">
           <label id="drop" class="drop" for="file">
             <input id="file" type="file" accept="image/*" hidden>
             <strong>Drop an underwater reef photo</strong>
-            <span>or click to choose · JPEG/PNG/WebP · up to 25 MB</span>
+            <span class="muted small">or click to choose · JPEG, PNG, WebP · up to 25 MB</span>
           </label>
-          <label class="check"><input id="contribute" type="checkbox" checked>
-            Add this photo and its prediction to the CoralSpotter dataset</label>
-          <p class="fine">Stored on this machine in <code>rebuild/contributions/</code> with location/EXIF data removed.
-            Predictions are saved as <em>pseudo-labels</em> and only enter a training export after review.</p>
-          <p class="fine">The model was trained on Coralscapes underwater survey photos. Aquarium, surface, drone or heavily filtered photos are out of scope.</p>
-          <div id="status" class="status" hidden></div>
+          <label class="check server-only"><input id="contribute" type="checkbox" checked> Add this photo and its prediction to the CoralSpotter dataset</label>
+          <p id="signin-prompt" class="note" hidden>Sign in to contribute photos to the CoralSpotter dataset, rate predictions and correct masks. Analysis works without signing in.</p>
+          <p class="muted tiny" id="privacy-note">Stored on this machine with location and camera data removed. Predictions are kept as pseudo-labels and only enter training after review. Underwater survey photos work best; aquarium, surface or heavily filtered photos are out of scope.</p>
         </div>
-        <div class="card" id="result-card" hidden>
-          <div class="result-head">
-            <div><div class="kpi" id="coral-cover">–</div><div class="kpi-label">predicted coral cover (share of image pixels)</div></div>
-            <div><div class="kpi small" id="confidence">–</div><div class="kpi-label">mean confidence (relative)</div></div>
-          </div>
-          <div id="warnings"></div>
-          <div class="viewer">
-            <canvas id="canvas"></canvas>
-          </div>
-          <div class="controls">
-            <div class="seg" role="radiogroup" id="view-mode">
-              <button data-view="overlay" aria-pressed="true">Overlay</button>
-              <button data-view="mask" aria-pressed="false">Mask</button>
-              <button data-view="confidence" aria-pressed="false">Confidence</button>
-              <button data-view="photo" aria-pressed="false">Photo</button>
+      </section>
+      <section class="wrap">
+        <p id="analyze-error" class="warn" hidden></p>
+        <div id="timeline" class="timeline" hidden></div>
+        <div id="feedback-card" class="card feedback server-only" hidden>
+          <div class="stack"><span class="eyebrow">Your feedback</span><h2 class="h2 small">Was this prediction right?</h2>
+            <p class="muted small">Tick categories that look wrong in the legend, rate the result, and add anything you know about the photo.</p></div>
+          <div class="stack">
+            <div class="seg" id="rating"><button data-rating="correct">Mostly right</button><button data-rating="partly">Partly</button><button data-rating="wrong">Mostly wrong</button></div>
+            <div class="form">
+              <label>Site <input id="site" maxlength="200" placeholder="e.g. Eilat north reef"></label>
+              <label>Depth (m) <input id="depth" type="number" min="0" max="200" step="0.5"></label>
+              <label>Photo date <input id="captured" type="date"></label>
+              <label class="wide">Notes <textarea id="notes" maxlength="2000" rows="3" placeholder="What did the model get wrong?"></textarea></label>
             </div>
-            <label class="slider">Opacity <input id="opacity" type="range" min="0" max="100" value="55"></label>
-          </div>
-          <p class="fine" id="timing"></p>
-          <div id="editor" hidden>
-            <div class="row-between">
-              <button id="edit-toggle" class="ghost" type="button">Edit mask</button>
-              <span id="edit-status" class="fine" role="status"></span>
-            </div>
-            <div id="edit-tools" class="edit-tools" hidden>
-              <label>Paint <select id="paint-label"></select></label>
-              <label class="slider">Brush <input id="brush" type="range" min="2" max="80" value="14"></label>
-              <button id="undo" class="ghost" type="button">Undo</button>
-              <button id="reset-mask" class="ghost" type="button">Reset</button>
-              <button id="save-mask" class="primary" type="button">Save correction</button>
-              <p class="fine">Drag on the image to paint the selected category. "Unlabelled" marks areas you are unsure of; training ignores them.</p>
-            </div>
+            <div class="actions-row"><button id="send-feedback" class="btn">Send feedback</button><span id="feedback-status" class="muted small"></span></div>
           </div>
         </div>
-      </div>
-      <div class="grid-2" id="detail" hidden>
-        <div class="card">
-          <h3>Predicted categories</h3>
-          <p class="fine">Tick any category that looks wrong, then send feedback.</p>
-          <ul id="categories" class="cats"></ul>
-        </div>
-        <div class="card" id="feedback-card">
-          <h3>Was this prediction right?</h3>
-          <div class="seg" id="rating">
-            <button data-rating="correct">Mostly right</button>
-            <button data-rating="partly">Partly</button>
-            <button data-rating="wrong">Mostly wrong</button>
-          </div>
-          <div class="form">
-            <label>Site <input id="site" maxlength="200" placeholder="e.g. Eilat north reef"></label>
-            <label>Depth (m) <input id="depth" type="number" min="0" max="200" step="0.5"></label>
-            <label>Photo date <input id="captured" type="date"></label>
-            <label class="wide">Notes <textarea id="notes" maxlength="2000" rows="3" placeholder="What did the model get wrong?"></textarea></label>
-          </div>
-          <button id="send-feedback" class="primary" disabled>Send feedback</button>
-          <span id="feedback-status" class="fine"></span>
-          <p class="fine" id="no-contribution" hidden>Feedback is only kept for photos added to the dataset.</p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- MODELS -->
-    <section id="tab-models" class="tab" role="tabpanel" hidden>
-      <div class="card" id="production-card">
-        <h2>Production model</h2>
-        <div id="production"></div>
-      </div>
-      <div class="card">
-        <h3>Training runs (validation split)</h3>
-        <div class="table-wrap"><table id="runs-table"></table></div>
-      </div>
-      <div class="grid-2">
-        <div class="card"><h3>Mean IoU by epoch</h3><canvas id="curve-chart" height="220"></canvas></div>
-        <div class="card"><h3>Per-category IoU — production run</h3><p class="fine">Validation scores. "not in val." = the category has no validation pixels, so it cannot be scored there.</p><div id="class-bars" class="bars"></div></div>
-      </div>
-      <div class="card"><h3>Limitations</h3><ul id="limitations" class="fine-list"></ul><p class="fine" id="citation"></p></div>
-    </section>
+    <div class="page" id="page-models" hidden>
+      <section class="wrap pagehead"><span class="eyebrow">Models</span><h1 class="h1">How the production model was chosen</h1></section>
+      <section class="wrap stack">
+        <div class="card"><h2 class="h3">Production model</h2><div id="production"></div></div>
+        <div class="card"><h2 class="h3">Training runs <span class="muted small">(validation split)</span></h2><div class="table-wrap"><table id="runs-table"></table></div></div>
+        <div class="cols2 top">
+          <div class="card"><h2 class="h3">Mean IoU by epoch</h2><canvas id="curve-chart" height="240"></canvas></div>
+          <div class="card"><h2 class="h3">Per-category IoU · production</h2><p class="muted tiny">Validation scores. “not in val.” means the category has no validation pixels, so it cannot be scored there.</p><div id="class-bars" class="hbars"></div></div>
+        </div>
+        <div class="card"><h2 class="h3">Limitations</h2><ul id="limitations" class="limits"></ul><p class="muted tiny" id="citation"></p></div>
+      </section>
+    </div>
 
     <!-- DATASET -->
-    <section id="tab-dataset" class="tab" role="tabpanel" hidden>
-      <div class="kpi-row" id="dataset-kpis"></div>
-      <div class="grid-2">
-        <div class="card"><h3>Dataset growth</h3><canvas id="growth-chart" height="200"></canvas></div>
-        <div class="card"><h3>Feedback</h3><div id="rating-bars" class="bars"></div>
-          <p class="fine">Labels in this dataset are model predictions. Only reviewer-accepted items are exported for training
-            (<code>python rebuild/contributions.py export</code>).</p></div>
-      </div>
-      <div class="card">
-        <div class="row-between"><h3>Contributed photos</h3>
-          <select id="status-filter"><option value="">All</option><option>unreviewed</option><option>accepted</option><option>rejected</option></select></div>
-        <div id="gallery" class="gallery"></div>
-        <button id="more" class="ghost" hidden>Load more</button>
-      </div>
-    </section>
+    <div class="page server-only" id="page-dataset" hidden>
+      <section class="wrap pagehead"><span class="eyebrow">Dataset</span><h1 class="h1">A dataset that grows with every analysis</h1>
+        <p class="lede">Photos analysed here are kept with their predictions. People can rate them and correct the masks; reviewed items can be exported for the next training round.</p></section>
+      <section class="wrap stack">
+        <div class="statgrid six" id="dataset-kpis"></div>
+        <div class="cols2 top">
+          <div class="card"><h2 class="h3">Growth</h2><canvas id="growth-chart" height="200"></canvas></div>
+          <div class="card"><h2 class="h3">Feedback</h2><div id="rating-bars" class="hbars"></div>
+            <p class="muted tiny">Labels are model predictions unless a person corrected them. Only accepted items are exported for training (<code>python rebuild/contributions.py export</code>).</p></div>
+        </div>
+        <div class="card">
+          <div class="row-between"><h2 class="h3">Contributed photos</h2>
+            <select id="status-filter" aria-label="Filter by review status"><option value="">All</option><option>unreviewed</option><option>accepted</option><option>rejected</option></select></div>
+          <div id="gallery" class="gallery"></div>
+          <button id="more" class="btn ghost" hidden>Load more</button>
+        </div>
+      </section>
+    </div>
   </main>
-  <footer>Dataset: Coralscapes (Sauder et al., 2025, Apache-2.0). Segmentation of 39 categories; not species identification.</footer>
+
+  <footer class="footer"><div class="wrap row-between">
+    <span class="muted tiny">Trained on Coralscapes (Sauder et al., 2025, Apache-2.0). Segmentation of 39 categories; not species identification.</span>
+    <span class="mono muted tiny">DeepLabV3 · MobileNetV3 · ONNX</span>
+  </div></footer>
 </body>
 </html>
