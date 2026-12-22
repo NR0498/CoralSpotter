@@ -61,8 +61,15 @@ window.Auth = (() => {
     if (!CLOUD) return;
     const { clerkPublishableKey, clerkScriptUrl } = CONFIG.cloud;
     render();
-    await loadScript(clerkScriptUrl, { 'data-clerk-publishable-key': clerkPublishableKey });
-    await window.Clerk.load();
+    // Clerk Core 3 (@clerk/clerk-js@6+) splits UI components into @clerk/ui.
+    const loadsCore3 = /@clerk\/clerk-js@([6-9]|\d{2,})/.test(clerkScriptUrl);
+    const scripts = [loadScript(clerkScriptUrl, { 'data-clerk-publishable-key': clerkPublishableKey })];
+    if (loadsCore3) {
+      const uiUrl = `${new URL(clerkScriptUrl).origin}/npm/@clerk/ui@1/dist/ui.browser.js`;
+      scripts.push(loadScript(uiUrl, { 'data-clerk-publishable-key': clerkPublishableKey }));
+    }
+    await Promise.all(scripts);
+    await window.Clerk.load(window.__internal_ClerkUICtor ? { ui: { ClerkUI: window.__internal_ClerkUICtor } } : undefined);
     clerkLoaded();
     window.Clerk.addListener(() => { if ((window.Clerk.user?.id || null) !== (state.user?.id || null)) changed(); });
     await changed();

@@ -9,6 +9,7 @@ rebuild/.cache/
 *.partial
 /changes.md
 /teach.md
+/LEARNING_ROADMAP.md
 /rebuild/download-manifest.partial.json
 rebuild/contributions/
 rebuild/production/model/
