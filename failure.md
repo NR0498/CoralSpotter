@@ -38,6 +38,8 @@ Record confirmed major problems here as they arise. For each resolved problem, r
 - **Final verified solution:** None; retaining the official split and disclosing duplication is a reporting decision, not a repair of the source dataset. Any future deduplicated test analysis must be separately labeled.
 - **Evidence:** `rebuild/audit-report.json`.
 
+- **Update 2026-11-23:** A 32×32-thumbnail near-duplicate check over all 2,075 images found no cross-split near duplicates (threshold 6, mean absolute difference). It found one within-train near-duplicate pair (train:502/train:547, 4.58) besides the known test pair. The same index now keeps dashboard contributions that duplicate any Coralscapes image out of training exports.
+
 ## F06 — GPU loss is not strictly deterministic
 
 - **Status:** Known reproducibility limitation; not corrected.
@@ -100,9 +102,23 @@ Run 20260924-073711 selects epoch 19: mean IoU 17.63%, coral precision 82.12%, r
 
 Visual review is complete. Training anemone is partially recovered, but validation anemone IoU remains zero. Validation:0 introduces a large false table-acropora-dead region despite a closer total coral area; validation:1 still misses its small coral patch. Full-validation rubble-to-hard-substrate confusion increases from 22.44% to 48.76% of annotated rubble pixels. Final verified model-quality solution remains none. Proposed continuation/profiling/report automation concerns experiment efficiency, not a verified repair of these errors.
 
+### F07 candidate remedies implemented, not yet verified - 2026-11-21
+
+Two optional training changes now exist: a poly LR schedule with warm-up (`--lr-schedule poly`) and inverse-sqrt class weighting (`--class-weights inv-sqrt`). Both are tested for correct mechanics only. A 20-epoch global poly run started 2026-11-21 (`artifacts/20261121-011001`). No model-quality effect is established; neither is recorded as a solution. Correction to earlier summaries: seagrass and turbinaria have no validation pixels, so their IoU is undefined rather than zero. In the epoch-19 model, 9 classes with validation pixels have zero IoU.
+
+### F07 update - poly schedule, class weighting and production promotion (2026-11-26)
+
+Poly LR (run 20261121-011001) raised the best validation mean IoU from 17.63% to 21.16%, and coral recall from 56.31% to 71.68%. Adding inverse-sqrt class weights (20261125-111418) reached 23.38% (24.04% with flip TTA), recall 77.04% and 34/39 positive categories. Coral precision fell to 72.5–72.9%. On the official test split, evaluated once, the selected model scored 33.76% mean IoU with all 39 categories above zero.
+
+On validation, trash, other animal, sea urchin and dead clam still score zero. Seagrass and turbinaria are absent from validation, so any prediction of them scores 0 there.
+
+The model is served as production but fails 2 of 6 local release checks: coral precision below 75%, and a two-sided validation–test gap of 9.7 points, where test is higher. **Final verified solution: none yet.** Coverage and overlap improved substantially, but precision fell, rare categories remain weak, and performance on unfamiliar photographs is unmeasured. Visual review of the new model's prediction sheets has not been done.
+
 ## F09 - Training state cannot be resumed from current checkpoints
 
-- **Status:** Open workflow limitation.
-- **Problem:** train.py saves model state and inference/evaluation metadata, but omits optimizer, AMP scaler, and RNG state. Longer experiments repeat earlier epochs, and the final model is lost when it is not the best checkpoint.
+- **Status:** Resolved for new runs (2026-11-21). Runs before this date cannot be resumed exactly.
+- **Problem:** train.py saved model state and inference/evaluation metadata, but omits optimizer, AMP scaler, and RNG state. Longer experiments repeat earlier epochs, and the final model is lost when it is not the best checkpoint.
 - **Evidence:** Inspected checkpoint-writing code; 20-epoch experiment started fresh and repeated the first ten epochs (matching recorded mean-IoU values). About 47-48 minutes of work could have been avoided with a suitable continuation checkpoint.
-- **Final verified solution:** None yet. Proposed resumable checkpoint support must be implemented and tested. Existing missing state cannot be reconstructed from best.pt; loading old weights into a new optimizer would be fine-tuning, not exact resume.
+- **Final verified solution:** Each full-training epoch atomically writes `last.pt`: model, AdamW, AMP scaler, LR scheduler, Python/NumPy/torch/CUDA RNG state, completed epochs, best score, history, configuration and data-order provenance. `train.py --resume last.pt` restores all of it and continues in the same folder. A constant-LR run may be extended with a larger `--epochs`; a poly-schedule run must keep its original epochs. Resume refuses mismatched data-order provenance.
+- **Verification:** `rebuild/test_resume.py`. A CPU run interrupted during epoch-2 validation and then resumed is bit-identical to an uninterrupted 3-epoch poly run (weights, best.pt, history, LR). A 2-epoch constant run extended to 3 equals a direct 3-epoch run. Removing the RNG, optimizer or scheduler restore each makes the test fail. On the GPU with real data, a smoke run resumed from epoch 1 matched an uninterrupted 2-epoch smoke run in losses, AMP skips (1, 2), mean IoU and final AMP scale (8192). The disposable smoke artifacts were deleted. Bitwise GPU determinism is still not claimed (F06).
+- **Scope:** Old checkpoints remain non-resumable; loading their weights into a fresh optimizer is fine-tuning, not exact resume. This fixes workflow efficiency, not model quality (F07).

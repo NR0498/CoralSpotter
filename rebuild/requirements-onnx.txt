@@ -1,0 +1,6 @@
+# Torch-free inference runtime (Vercel / serverless / any CPU host). No PyTorch, no pyarrow.
+numpy==2.2.6
+pillow==11.3.0
+onnxruntime==1.20.1
+fastapi==0.115.12
+python-multipart==0.0.20
