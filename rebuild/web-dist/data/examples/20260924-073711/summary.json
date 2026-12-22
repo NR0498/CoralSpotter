@@ -1,0 +1,154 @@
+[
+  {
+    "split": "train",
+    "index": 0,
+    "filename": "site10_000001_012400_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.07638266045842271,
+    "annotated_coral_fraction": 0.038166799795375295,
+    "predicted_labels": [
+      "other coral alive",
+      "fish",
+      "algae covered substrate",
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive",
+      "sponge",
+      "anemone",
+      "meandering alive"
+    ]
+  },
+  {
+    "split": "train",
+    "index": 1,
+    "filename": "site10_000002_008400_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.09473844653091086,
+    "annotated_coral_fraction": 0.10270028045360322,
+    "predicted_labels": [
+      "algae covered substrate",
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive",
+      "massive/meandering dead",
+      "pocillopora alive"
+    ]
+  },
+  {
+    "split": "train",
+    "index": 2,
+    "filename": "site10_000003_017912_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.2948874987939952,
+    "annotated_coral_fraction": 0.2022008811875099,
+    "predicted_labels": [
+      "sand",
+      "other coral alive",
+      "algae covered substrate",
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive",
+      "branching dead",
+      "sponge",
+      "pocillopora alive",
+      "meandering alive",
+      "crown of thorn"
+    ]
+  },
+  {
+    "split": "train",
+    "index": 3,
+    "filename": "site10_000004_017518_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.34325768809311624,
+    "annotated_coral_fraction": 0.3544417696819991,
+    "predicted_labels": [
+      "sand",
+      "transect tools",
+      "fish",
+      "algae covered substrate",
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive",
+      "branching alive",
+      "massive/meandering dead",
+      "sponge"
+    ]
+  },
+  {
+    "split": "validation",
+    "index": 0,
+    "filename": "site29_000001_010000_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.08918724269872183,
+    "annotated_coral_fraction": 0.07874559558317205,
+    "predicted_labels": [
+      "other coral bleached",
+      "transect tools",
+      "fish",
+      "algae covered substrate",
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive",
+      "rubble",
+      "sponge",
+      "table acropora dead"
+    ]
+  },
+  {
+    "split": "validation",
+    "index": 1,
+    "filename": "site29_000002_014200_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.0,
+    "annotated_coral_fraction": 0.002899646759033203,
+    "predicted_labels": [
+      "sand",
+      "unknown hard substrate",
+      "background",
+      "rubble"
+    ]
+  },
+  {
+    "split": "validation",
+    "index": 2,
+    "filename": "site30_000001_016044_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.02843860524946446,
+    "annotated_coral_fraction": 0.01663589467261504,
+    "predicted_labels": [
+      "sand",
+      "fish",
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive"
+    ]
+  },
+  {
+    "split": "validation",
+    "index": 3,
+    "filename": "site30_000002_007140_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.0030617596173168064,
+    "annotated_coral_fraction": 0.0036729352604725706,
+    "predicted_labels": [
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive"
+    ]
+  }
+]

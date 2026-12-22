@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "model": {
+    "model_version": "20261125-111418",
+    "architecture": "deeplabv3_mobilenet_v3_large",
+    "checkpoint_sha256": "1356d7650660fe7e41e1c78b3096e5edd7e02e6866e5cfd80c6dd8a8d853fd0a",
+    "dataset_revision": "acd72c757c59db055b800dc054a2291487e4566f",
+    "release_approved": true,
+    "validation": {
+      "mean_iou": 0.23382061456285758,
+      "coral_precision": 0.7245711087736675,
+      "coral_recall": 0.7701291828784637
+    },
+    "inference_max_size": [
+      1024,
+      512
+    ],
+    "runtime": "onnxruntime",
+    "tta": true,
+    "onnx_sha256": "ada7109835d1e42189fb96c05e756c246b405f8e0418eae935430e297f4a173f",
+    "release_criteria": "release-criteria.json"
+  },
+  "input": {
+    "width": 623,
+    "height": 350
+  },
+  "output": {
+    "width": 623,
+    "height": 350,
+    "label_encoding": "raw dataset IDs 1-39"
+  },
+  "coral_cover_fraction": 0.3764595276312772,
+  "coral_mean_confidence": 0.39349815249443054,
+  "mean_confidence": 0.4853239953517914,
+  "low_confidence_fraction": 0.6074799357945425,
+  "low_confidence_threshold": 0.5,
+  "categories": [
+    {
+      "id": 9,
+      "name": "fish",
+      "color": [
+        255,
+        255,
+        0
+      ],
+      "is_coral": false,
+      "area_fraction": 0.2575968814492089,
+      "mean_confidence": 0.471631795167923
+    },
+    {
+      "id": 13,
+      "name": "background",
+      "color": [
+        29,
+        162,
+        216
+      ],
+      "is_coral": false,
+      "area_fraction": 0.22807612932813576,
+      "mean_confidence": 0.7591761946678162
+    },
+    {
+      "id": 20,
+      "name": "branching dead",
+      "color": [
+        123,
+        50,
+        86
+      ],
+      "is_coral": true,
+      "area_fraction": 0.13223572575097456,
+      "mean_confidence": 0.35339048504829407
+    },
+    {
+      "id": 21,
+      "name": "millepora",
+      "color": [
+        244,
+        150,
+        115
+      ],
+      "is_coral": true,
+      "area_fraction": 0.06961247420316441,
+      "mean_confidence": 0.44506704807281494
+    },
+    {
+      "id": 12,
+      "name": "unknown hard substrate",
+      "color": [
+        125,
+        125,
+        125
+      ],
+      "is_coral": false,
+      "area_fraction": 0.06132997019032332,
+      "mean_confidence": 0.2708485722541809
+    },
+    {
+      "id": 34,
+      "name": "stylophora alive",
+      "color": [
+        255,
+        111,
+        194
+      ],
+      "is_coral": true,
+      "area_fraction": 0.060605365741802336,
+      "mean_confidence": 0.43583759665489197
+    },
+    {
+      "id": 14,
+      "name": "dark",
+      "color": [
+        31,
+        31,
+        31
+      ],
+      "is_coral": false,
+      "area_fraction": 0.05058931437743637,
+      "mean_confidence": 0.3603847026824951
+    },
+    {
+      "id": 31,
+      "name": "pocillopora alive",
+      "color": [
+        255,
+        146,
+        150
+      ],
+      "is_coral": true,
+      "area_fraction": 0.03947259802797524,
+      "mean_confidence": 0.4224604070186615
+    },
+    {
+      "id": 25,
+      "name": "acropora alive",
+      "color": [
+        236,
+        128,
+        255
+      ],
+      "is_coral": true,
+      "area_fraction": 0.037404265076817246,
+      "mean_confidence": 0.4202597141265869
+    },
+    {
+      "id": 29,
+      "name": "sponge",
+      "color": [
+        240,
+        80,
+        80
+      ],
+      "is_coral": false,
+      "area_fraction": 0.01907360697087824,
+      "mean_confidence": 0.316913366317749
+    },
+    {
+      "id": 3,
+      "name": "other coral dead",
+      "color": [
+        114,
+        60,
+        61
+      ],
+      "is_coral": true,
+      "area_fraction": 0.018174730566383857,
+      "mean_confidence": 0.330732136964798
+    },
+    {
+      "id": 27,
+      "name": "turbinaria",
+      "color": [
+        228,
+        255,
+        119
+      ],
+      "is_coral": true,
+      "area_fraction": 0.011047924787892686,
+      "mean_confidence": 0.3359038531780243
+    },
+    {
+      "id": 4,
+      "name": "other coral bleached",
+      "color": [
+        250,
+        224,
+        225
+      ],
+      "is_coral": true,
+      "area_fraction": 0.006810364595276313,
+      "mean_confidence": 0.24023213982582092
+    },
+    {
+      "id": 30,
+      "name": "anemone",
+      "color": [
+        0,
+        255,
+        189
+      ],
+      "is_coral": false,
+      "area_fraction": 0.0034946113276771384,
+      "mean_confidence": 0.266695111989975
+    },
+    {
+      "id": 10,
+      "name": "algae covered substrate",
+      "color": [
+        125,
+        163,
+        125
+      ],
+      "is_coral": false,
+      "area_fraction": 0.001715202935106627,
+      "mean_confidence": 0.23235811293125153
+    },
+    {
+      "id": 7,
+      "name": "human",
+      "color": [
+        255,
+        0,
+        0
+      ],
+      "is_coral": false,
+      "area_fraction": 0.001664755789956432,
+      "mean_confidence": 0.19769354164600372
+    },
+    {
+      "id": 17,
+      "name": "massive/meandering alive",
+      "color": [
+        236,
+        150,
+        21
+      ],
+      "is_coral": true,
+      "area_fraction": 0.0010869066727814721,
+      "mean_confidence": 0.23394617438316345
+    },
+    {
+      "id": 6,
+      "name": "other coral alive",
+      "color": [
+        224,
+        118,
+        119
+      ],
+      "is_coral": true,
+      "area_fraction": 9.172208209126346e-06,
+      "mean_confidence": 0.16221100091934204
+    }
+  ],
+  "warnings": [
+    "Most pixels are low-confidence; the photo may differ from the training data."
+  ],
+  "elapsed_seconds": 0.2566696249996312,
+  "device": "cpu",
+  "runtime": "onnxruntime"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-27T09:03:35+0530",
+  "dataset": {
+    "name": "Coralscapes",
+    "revision": "acd72c757c59db055b800dc054a2291487e4566f",
+    "splits": {
+      "train": 1517,
+      "validation": 166,
+      "test": 392
+    },
+    "citation": "Sauder et al., The Coralscapes Dataset (2025), https://arxiv.org/abs/2503.20000"
+  },
+  "candidate_run": "20261125-111418",
+  "run_count": 7,
+  "limitations": [
+    "Run comparisons use the official validation split; only the promoted production model has a test score, evaluated once.",
+    "The official test split contains one exact duplicate pair (test:254, test:256).",
+    "Grouped coral precision/recall does not require the correct coral subtype.",
+    "Performance on photographs unlike Coralscapes has not been measured."
+  ],
+  "files": [
+    "labels.json",
+    "runs.json",
+    "runs/20260922-001956.json",
+    "runs/20260922-010918.json",
+    "runs/20260922-014459.json",
+    "runs/20260924-044104.json",
+    "runs/20260924-073711.json",
+    "runs/20261121-011001.json",
+    "runs/20261125-111418.json"
+  ]
+}

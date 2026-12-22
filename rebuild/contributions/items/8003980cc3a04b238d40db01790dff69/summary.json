@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "model": {
+    "model_version": "20261125-111418",
+    "architecture": "deeplabv3_mobilenet_v3_large",
+    "checkpoint_sha256": "1356d7650660fe7e41e1c78b3096e5edd7e02e6866e5cfd80c6dd8a8d853fd0a",
+    "dataset_revision": "acd72c757c59db055b800dc054a2291487e4566f",
+    "release_approved": false,
+    "validation": {
+      "mean_iou": 0.23382061456285758,
+      "coral_precision": 0.7245711087736675,
+      "coral_recall": 0.7701291828784637
+    },
+    "inference_max_size": [
+      1024,
+      512
+    ],
+    "runtime": "onnxruntime",
+    "tta": true,
+    "onnx_sha256": "ada7109835d1e42189fb96c05e756c246b405f8e0418eae935430e297f4a173f"
+  },
+  "input": {
+    "width": 515,
+    "height": 388
+  },
+  "output": {
+    "width": 515,
+    "height": 388,
+    "label_encoding": "raw dataset IDs 1-39"
+  },
+  "coral_cover_fraction": 0.2861625462916625,
+  "coral_mean_confidence": 0.4801006317138672,
+  "mean_confidence": 0.5553504824638367,
+  "low_confidence_fraction": 0.5188719847863077,
+  "low_confidence_threshold": 0.5,
+  "categories": [
+    {
+      "id": 13,
+      "name": "background",
+      "color": [
+        29,
+        162,
+        216
+      ],
+      "is_coral": false,
+      "area_fraction": 0.3148333500150135,
+      "mean_confidence": 0.8175911903381348
+    },
+    {
+      "id": 6,
+      "name": "other coral alive",
+      "color": [
+        224,
+        118,
+        119
+      ],
+      "is_coral": true,
+      "area_fraction": 0.21931238114302873,
+      "mean_confidence": 0.5266839861869812
+    },
+    {
+      "id": 12,
+      "name": "unknown hard substrate",
+      "color": [
+        125,
+        125,
+        125
+      ],
+      "is_coral": false,
+      "area_fraction": 0.1960914823341007,
+      "mean_confidence": 0.4181821942329407
+    },
+    {
+      "id": 29,
+      "name": "sponge",
+      "color": [
+        240,
+        80,
+        80
+      ],
+      "is_coral": false,
+      "area_fraction": 0.0809278350515464,
+      "mean_confidence": 0.3632121682167053
+    },
+    {
+      "id": 14,
+      "name": "dark",
+      "color": [
+        31,
+        31,
+        31
+      ],
+      "is_coral": false,
+      "area_fraction": 0.07512261034931439,
+      "mean_confidence": 0.4109899401664734
+    },
+    {
+      "id": 3,
+      "name": "other coral dead",
+      "color": [
+        114,
+        60,
+        61
+      ],
+      "is_coral": true,
+      "area_fraction": 0.05434390951856671,
+      "mean_confidence": 0.3355940282344818
+    },
+    {
+      "id": 9,
+      "name": "fish",
+      "color": [
+        255,
+        255,
+        0
+      ],
+      "is_coral": false,
+      "area_fraction": 0.04034631168051246,
+      "mean_confidence": 0.38946932554244995
+    },
+    {
+      "id": 17,
+      "name": "massive/meandering alive",
+      "color": [
+        236,
+        150,
+        21
+      ],
+      "is_coral": true,
+      "area_fraction": 0.011645480932839555,
+      "mean_confidence": 0.2993103861808777
+    },
+    {
+      "id": 7,
+      "name": "human",
+      "color": [
+        255,
+        0,
+        0
+      ],
+      "is_coral": false,
+      "area_fraction": 0.004524071664498048,
+      "mean_confidence": 0.3909696340560913
+    },
+    {
+      "id": 10,
+      "name": "algae covered substrate",
+      "color": [
+        125,
+        163,
+        125
+      ],
+      "is_coral": false,
+      "area_fraction": 0.001991792613352017,
+      "mean_confidence": 0.40450751781463623
+    },
+    {
+      "id": 21,
+      "name": "millepora",
+      "color": [
+        244,
+        150,
+        115
+      ],
+      "is_coral": true,
+      "area_fraction": 0.0008607746972275047,
+      "mean_confidence": 0.18051296472549438
+    }
+  ],
+  "warnings": [
+    "Model is not release-approved; results are experimental.",
+    "Most pixels are low-confidence; the photo may differ from the training data."
+  ],
+  "elapsed_seconds": 0.28185439999992923,
+  "device": "cpu",
+  "runtime": "onnxruntime"
+}

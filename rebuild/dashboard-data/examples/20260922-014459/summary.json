@@ -1,0 +1,141 @@
+[
+  {
+    "split": "train",
+    "index": 0,
+    "filename": "site10_000001_012400_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.07397407848614516,
+    "annotated_coral_fraction": 0.038166799795375295,
+    "predicted_labels": [
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive",
+      "branching alive",
+      "meandering alive"
+    ]
+  },
+  {
+    "split": "train",
+    "index": 1,
+    "filename": "site10_000002_008400_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.07365260334105597,
+    "annotated_coral_fraction": 0.10270028045360322,
+    "predicted_labels": [
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive",
+      "branching alive",
+      "meandering alive"
+    ]
+  },
+  {
+    "split": "train",
+    "index": 2,
+    "filename": "site10_000003_017912_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.2698793318140964,
+    "annotated_coral_fraction": 0.2022008811875099,
+    "predicted_labels": [
+      "sand",
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive",
+      "rubble",
+      "branching dead",
+      "branching alive",
+      "meandering alive",
+      "meandering dead"
+    ]
+  },
+  {
+    "split": "train",
+    "index": 3,
+    "filename": "site10_000004_017518_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.33459121124830055,
+    "annotated_coral_fraction": 0.3544417696819991,
+    "predicted_labels": [
+      "sand",
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive",
+      "rubble",
+      "acropora alive",
+      "meandering alive"
+    ]
+  },
+  {
+    "split": "validation",
+    "index": 0,
+    "filename": "site29_000001_010000_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.03069903376791775,
+    "annotated_coral_fraction": 0.07874559558317205,
+    "predicted_labels": [
+      "sand",
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive",
+      "rubble",
+      "meandering alive"
+    ]
+  },
+  {
+    "split": "validation",
+    "index": 1,
+    "filename": "site29_000002_014200_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.0,
+    "annotated_coral_fraction": 0.002899646759033203,
+    "predicted_labels": [
+      "sand",
+      "unknown hard substrate",
+      "rubble"
+    ]
+  },
+  {
+    "split": "validation",
+    "index": 2,
+    "filename": "site30_000001_016044_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.054879804327097055,
+    "annotated_coral_fraction": 0.01663589467261504,
+    "predicted_labels": [
+      "sand",
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "massive/meandering alive",
+      "branching alive",
+      "meandering alive"
+    ]
+  },
+  {
+    "split": "validation",
+    "index": 3,
+    "filename": "site30_000002_007140_leftImg8bit.png",
+    "scope": "All fractions exclude unlabeled target pixels",
+    "predicted_coral_fraction": 0.004224316654658805,
+    "annotated_coral_fraction": 0.0036729352604725706,
+    "predicted_labels": [
+      "sand",
+      "unknown hard substrate",
+      "background",
+      "dark",
+      "transect line",
+      "massive/meandering alive",
+      "branching alive"
+    ]
+  }
+]

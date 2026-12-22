@@ -1,0 +1,73 @@
+{
+  "images": [
+    {
+      "image": "validation:0",
+      "model_input_size": [
+        1024,
+        512
+      ],
+      "label_agreement_same_resolution": 0.9999961853027344,
+      "confidence_max_abs_diff": 2.9802322387695312e-06,
+      "label_agreement_vs_full_resolution_eval": 0.9973006248474121,
+      "coral_cover_onnx": 0.08543586730957031,
+      "coral_cover_full_resolution": 0.08536481857299805,
+      "onnx_cpu_seconds": 1.8669502999982797
+    },
+    {
+      "image": "validation:1",
+      "model_input_size": [
+        1024,
+        512
+      ],
+      "label_agreement_same_resolution": 1.0,
+      "confidence_max_abs_diff": 5.245208740234375e-06,
+      "label_agreement_vs_full_resolution_eval": 0.9980001449584961,
+      "coral_cover_onnx": 0.0,
+      "coral_cover_full_resolution": 0.0,
+      "onnx_cpu_seconds": 1.588160200000857
+    },
+    {
+      "image": "validation:2",
+      "model_input_size": [
+        1024,
+        512
+      ],
+      "label_agreement_same_resolution": 1.0,
+      "confidence_max_abs_diff": 4.351139068603516e-06,
+      "label_agreement_vs_full_resolution_eval": 0.9980034828186035,
+      "coral_cover_onnx": 0.039058685302734375,
+      "coral_cover_full_resolution": 0.039048194885253906,
+      "onnx_cpu_seconds": 1.754068099999131
+    },
+    {
+      "image": "validation:3",
+      "model_input_size": [
+        1024,
+        512
+      ],
+      "label_agreement_same_resolution": 0.9999980926513672,
+      "confidence_max_abs_diff": 6.109476089477539e-06,
+      "label_agreement_vs_full_resolution_eval": 0.9989123344421387,
+      "coral_cover_onnx": 0.0029850006103515625,
+      "coral_cover_full_resolution": 0.002968311309814453,
+      "onnx_cpu_seconds": 1.439103899996553
+    },
+    {
+      "image": "validation:4",
+      "model_input_size": [
+        1024,
+        512
+      ],
+      "label_agreement_same_resolution": 1.0,
+      "confidence_max_abs_diff": 5.036592483520508e-06,
+      "label_agreement_vs_full_resolution_eval": 0.996544361114502,
+      "coral_cover_onnx": 0.025255203247070312,
+      "coral_cover_full_resolution": 0.025229454040527344,
+      "onnx_cpu_seconds": 1.7938197000003129
+    }
+  ],
+  "min_label_agreement_same_resolution": 0.9999961853027344,
+  "min_label_agreement_vs_full_resolution_eval": 0.996544361114502,
+  "max_confidence_abs_diff": 6.109476089477539e-06,
+  "onnx_bytes": 44116387
+}

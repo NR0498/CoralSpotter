@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "model": {
+    "model_version": "20260924-073711",
+    "architecture": "deeplabv3_mobilenet_v3_large",
+    "checkpoint_sha256": "3cecf50e352c89b95ed66352cd096e25c3a43b728b8a45e4d97f59a1d8773f5e",
+    "dataset_revision": "acd72c757c59db055b800dc054a2291487e4566f",
+    "release_approved": false,
+    "validation": {
+      "mean_iou": 0.17633196131700798,
+      "coral_precision": 0.8211667322412549,
+      "coral_recall": 0.5630904321245184
+    },
+    "inference_max_size": [
+      1024,
+      512
+    ],
+    "onnx_sha256": "51651b2b88823b19bb591ff66bc58cf205547d01589d3d1430b523c8c2b044dd",
+    "runtime": "onnxruntime",
+    "tta": false
+  },
+  "input": {
+    "width": 4000,
+    "height": 3000
+  },
+  "output": {
+    "width": 683,
+    "height": 512,
+    "label_encoding": "raw dataset IDs 1-39"
+  },
+  "coral_cover_fraction": 0.195904442715959,
+  "coral_mean_confidence": 0.3541434705257416,
+  "mean_confidence": 0.6656628251075745,
+  "low_confidence_fraction": 0.38394777177891654,
+  "low_confidence_threshold": 0.5,
+  "categories": [
+    {
+      "id": 13,
+      "name": "background",
+      "color": [
+        29,
+        162,
+        216
+      ],
+      "is_coral": false,
+      "area_fraction": 0.49603369784040996,
+      "mean_confidence": 0.9346418380737305
+    },
+    {
+      "id": 14,
+      "name": "dark",
+      "color": [
+        31,
+        31,
+        31
+      ],
+      "is_coral": false,
+      "area_fraction": 0.1073961383601757,
+      "mean_confidence": 0.537326455116272
+    },
+    {
+      "id": 12,
+      "name": "unknown hard substrate",
+      "color": [
+        125,
+        125,
+        125
+      ],
+      "is_coral": false,
+      "area_fraction": 0.08683256314055637,
+      "mean_confidence": 0.3165298402309418
+    },
+    {
+      "id": 17,
+      "name": "massive/meandering alive",
+      "color": [
+        236,
+        150,
+        21
+      ],
+      "is_coral": true,
+      "area_fraction": 0.06600304264275256,
+      "mean_confidence": 0.49509745836257935
+    },
+    {
+      "id": 7,
+      "name": "human",
+      "color": [
+        255,
+        0,
+        0
+      ],
+      "is_coral": false,
+      "area_fraction": 0.05745275896778917,
+      "mean_confidence": 0.48483821749687195
+    },
+    {
+      "id": 28,
+      "name": "table acropora alive",
+      "color": [
+        189,
+        119,
+        255
+      ],
+      "is_coral": true,
+      "area_fraction": 0.04535367862371889,
+      "mean_confidence": 0.3081614077091217
+    },
+    {
+      "id": 25,
+      "name": "acropora alive",
+      "color": [
+        236,
+        128,
+        255
+      ],
+      "is_coral": true,
+      "area_fraction": 0.03426690611273792,
+      "mean_confidence": 0.31263095140457153
+    },
+    {
+      "id": 29,
+      "name": "sponge",
+      "color": [
+        240,
+        80,
+        80
+      ],
+      "is_coral": false,
+      "area_fraction": 0.03220225567349927,
+      "mean_confidence": 0.36783018708229065
+    },
+    {
+      "id": 6,
+      "name": "other coral alive",
+      "color": [
+        224,
+        118,
+        119
+      ],
+      "is_coral": true,
+      "area_fraction": 0.03210502836749634,
+      "mean_confidence": 0.19605189561843872
+    },
+    {
+      "id": 31,
+      "name": "pocillopora alive",
+      "color": [
+        255,
+        146,
+        150
+      ],
+      "is_coral": true,
+      "area_fraction": 0.015333318081991214,
+      "mean_confidence": 0.32654643058776855
+    },
+    {
+      "id": 30,
+      "name": "anemone",
+      "color": [
+        0,
+        255,
+        189
+      ],
+      "is_coral": false,
+      "area_fraction": 0.015153161603221084,
+      "mean_confidence": 0.2244611382484436
+    },
+    {
+      "id": 10,
+      "name": "algae covered substrate",
+      "color": [
+        125,
+        163,
+        125
+      ],
+      "is_coral": false,
+      "area_fraction": 0.009016402818448023,
+      "mean_confidence": 0.48503103852272034
+    },
+    {
+      "id": 22,
+      "name": "branching alive",
+      "color": [
+        226,
+        91,
+        157
+      ],
+      "is_coral": true,
+      "area_fraction": 0.002470717423133236,
+      "mean_confidence": 0.260119765996933
+    },
+    {
+      "id": 20,
+      "name": "branching dead",
+      "color": [
+        123,
+        50,
+        86
+      ],
+      "is_coral": true,
+      "area_fraction": 0.00021161237188872621,
+      "mean_confidence": 0.19082267582416534
+    },
+    {
+      "id": 34,
+      "name": "stylophora alive",
+      "color": [
+        255,
+        111,
+        194
+      ],
+      "is_coral": true,
+      "area_fraction": 0.0001458409590043924,
+      "mean_confidence": 0.15127691626548767
+    },
+    {
+      "id": 23,
+      "name": "massive/meandering dead",
+      "color": [
+        134,
+        86,
+        18
+      ],
+      "is_coral": true,
+      "area_fraction": 1.4298133235724744e-05,
+      "mean_confidence": 0.3338186740875244
+    },
+    {
+      "id": 5,
+      "name": "sand",
+      "color": [
+        194,
+        178,
+        128
+      ],
+      "is_coral": false,
+      "area_fraction": 8.578879941434847e-06,
+      "mean_confidence": 0.47018110752105713
+    }
+  ],
+  "warnings": [
+    "Model is not release-approved; results are experimental."
+  ],
+  "elapsed_seconds": 0.677992500000073,
+  "device": "cpu",
+  "runtime": "onnxruntime"
+}
